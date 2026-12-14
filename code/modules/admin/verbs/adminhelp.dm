@@ -127,7 +127,7 @@ GLOBAL_DATUM_INIT(ahelp_tickets, /datum/admin_help_tickets, new)
 	for(var/datum/admin_help/AH as anything in active_tickets)
 		if(AH.initiator)
 			var/obj/effect/statclick/updated = AH.statclick.update()
-			L[++L.len] = list("#[AH.id]. [AH.initiator_key_name]:", "[updated.name]", REF(AH))
+			L[++L.len] = list("#[AH.id]. [AH.initiator_key_name]:", html_decode(updated.name), REF(AH))
 		else
 			++num_disconnected
 	if(num_disconnected)
@@ -274,11 +274,11 @@ GLOBAL_DATUM_INIT(ahelp_tickets, /datum/admin_help_tickets, new)
 	if(!usr.client)
 		return FALSE
 	if(state != AHELP_ACTIVE)
-		to_chat(usr, span_notice("This ticket is not active!"))
+		to_chat(usr, span_notice("This ticket is not active!"), confidential = TRUE)
 		return
 	if(handling_admin_ckey)
 		if(handling_admin_ckey == usr.ckey)
-			to_chat(usr, span_notice("This ticket is already yours."))
+			to_chat(usr, span_notice("This ticket is already yours."), confidential = TRUE)
 			return FALSE
 		if(tgui_alert(usr, "This ticket has already been claimed by [handling_admin_ckey], are you sure you wish to continue?", "Confirm", list("Yes", "No")) != "Yes")
 			return FALSE
@@ -300,10 +300,10 @@ GLOBAL_DATUM_INIT(ahelp_tickets, /datum/admin_help_tickets, new)
 	if(!usr.client)
 		return FALSE
 	if(state != AHELP_ACTIVE)
-		to_chat(usr, span_notice("This ticket is not active!"))
+		to_chat(usr, span_notice("This ticket is not active!"), confidential = TRUE)
 		return
 	if(!handling_admin_ckey)
-		to_chat(usr, span_notice("This ticket is not claimed."))
+		to_chat(usr, span_notice("This ticket is not claimed."), confidential = TRUE)
 		return
 	var/msg = "[usr.ckey]/([usr]) has unclaimed [TicketHref("ticket #[id]")]"
 	if(handling_admin_ckey != usr.ckey)
@@ -402,7 +402,7 @@ GLOBAL_DATUM_INIT(ahelp_tickets, /datum/admin_help_tickets, new)
 
 	if(urgent)
 		var/extra_message = CONFIG_GET(string/urgent_ahelp_message)
-		to_chat(initiator, span_boldwarning("Notified admins to prioritize your ticket"))
+		to_chat(initiator, span_boldwarning("Notified admins to prioritize your ticket"), confidential = TRUE)
 		var/datum/discord_embed/embed = format_embed_discord(message)
 		embed.content = extra_message
 		embed.footer = "This player requested an admin"
@@ -855,10 +855,8 @@ GLOBAL_DATUM_INIT(admin_help_ui_handler, /datum/admin_help_ui_handler, new)
 
 	new /datum/admin_help(message, user_client, FALSE, urgent)
 
-/client/verb/no_tgui_adminhelp(message as message)
-	set name = "NoTguiAdminhelp"
-	set hidden = TRUE
-
+GAME_VERB_HIDDEN(/client, no_tgui_adminhelp, "NoTguiAdminhelp")
+	VERB_ARG(message, VERB_ARG_TYPE_MESSAGE, VERB_ARG_SOURCE_INPUT)
 	if(adminhelptimerid)
 		return
 
@@ -866,9 +864,7 @@ GLOBAL_DATUM_INIT(admin_help_ui_handler, /datum/admin_help_ui_handler, new)
 
 	GLOB.admin_help_ui_handler.perform_adminhelp(src, message, FALSE)
 
-/client/verb/adminhelp()
-	set category = "Admin"
-	set name = "Adminhelp"
+GAME_VERB(/client, adminhelp, "Adminhelp", "Admin")
 	if(current_ticket && !holder)
 		if(!COOLDOWN_FINISHED(src, current_ticket.client_message_cooldown))
 			to_chat(usr, span_warning("You must wait [COOLDOWN_TIMELEFT(src, current_ticket.client_message_cooldown) * 0.1] seconds before sending another message."))
@@ -878,10 +874,7 @@ GLOBAL_DATUM_INIT(admin_help_ui_handler, /datum/admin_help_ui_handler, new)
 		COOLDOWN_START(src, current_ticket.client_message_cooldown, 3 SECONDS)
 	to_chat(src, span_boldnotice("Adminhelp failing to open or work? <a href='byond://?src=[REF(src)];tguiless_adminhelp=1'>Click here</a>"))
 
-/client/verb/view_latest_ticket()
-	set category = "Admin"
-	set name = "View Latest Ticket"
-
+GAME_VERB(/client, view_latest_ticket, "View Latest Ticket", "Admin")
 	if(!current_ticket)
 		// Check if the client had previous tickets, and show the latest one
 		var/list/prev_tickets = list()

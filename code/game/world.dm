@@ -138,6 +138,8 @@ GLOBAL_VAR(restart_counter)
 
 	ConfigLoaded()
 
+	SEND_TEXT(world.log, "replay recorder: [replay_recorder_begin()]")
+
 	if(NO_INIT_PARAMETER in params)
 		return
 
@@ -303,8 +305,9 @@ GLOBAL_VAR(restart_counter)
 	var/static/list/topic_handlers = TopicHandlers()
 
 	var/list/input = params2list(T)
-	if(input[1] == "TWITCH-API")
+	if(length(input) && input[1] == "TWITCH-API")
 		SStwitch.handle_topic(input)
+		return
 
 	var/datum/world_topic/handler
 	for(var/I in topic_handlers)
@@ -371,6 +374,9 @@ GLOBAL_VAR(restart_counter)
 	return
 	#endif
 
+	// before a hard reboot kills the process, or the replay never gets its end
+	replay_recorder_end()
+
 	if(TgsAvailable())
 		var/do_hard_reboot
 		// check the hard reboot counter
@@ -408,6 +414,7 @@ GLOBAL_VAR(restart_counter)
 	..()
 
 /world/Del()
+	replay_recorder_end()
 	QDEL_NULL(Tracy)
 	QDEL_NULL(Debugger)
 	. = ..()

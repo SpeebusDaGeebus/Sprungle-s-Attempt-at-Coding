@@ -3,9 +3,9 @@
  * On cast, makes a new rabbit.
  */
 /datum/action/cooldown/spell/rabbit_spawn
-	name = "Create Offspring"
+	name = "Conjure Bunnies"
 	button_icon_state = "killer_rabbit"
-	desc = "Give birth to a bunch of cute bunnies eager to suicide bomb the nearest enemy!"
+	desc = "Give life to a bunch of cute bunnies eager to suicide bomb the nearest enemy!"
 	cooldown_time = 3 SECONDS
 	button_icon = 'icons/mob/rabbit.dmi'
 	button_icon_state = "killer_rabbit"
@@ -17,7 +17,7 @@
 	StartCooldown(360 SECONDS, 360 SECONDS)
 	for(var/i in 1 to 3)
 		var/mob/living/basic/killer_rabbit/rabbit = new(owner.drop_location())
-		rabbit.faction = owner.faction.Copy()
+		rabbit.faction |= REF(owner)
 	StartCooldown()
 
 /**

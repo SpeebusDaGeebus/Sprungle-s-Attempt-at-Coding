@@ -11,10 +11,7 @@
 
 /mob/living/carbon/get_bodypart(zone = BODY_ZONE_CHEST)
 	RETURN_TYPE(/obj/item/bodypart)
-	for(var/obj/item/bodypart/bodypart as anything in bodyparts)
-		if(bodypart.body_zone != zone)
-			continue
-		return bodypart
+	return real_bodypart_cache[zone]
 
 /**
  * Returns all bodyparts this mob has, optionally including stumps.
@@ -30,6 +27,12 @@
 		var/obj/item/bodypart/bodypart = get_bodypart(zone)
 		if(bodypart)
 			. += bodypart
+
+/mob/living/carbon/get_bodyparts()
+	var/list/parts = list()
+	for(var/key, limb in real_bodypart_cache)
+		parts += limb
+	return parts
 
 ///Replaces a single limb and deletes the old one if there was one
 /mob/living/carbon/proc/del_and_replace_bodypart(obj/item/bodypart/new_limb, special)
@@ -117,6 +120,9 @@
 /mob/living/carbon/alien/larva/has_right_hand(check_disabled = TRUE)
 	return TRUE
 
+/// Returns the bodypart holding the passed item
+/mob/living/carbon/proc/get_hand_of_item(obj/item/I)
+	return get_bodypart(get_hand_zone_of_item(I))
 
 /mob/living/carbon/proc/get_missing_limbs()
 	RETURN_TYPE(/list)
@@ -216,7 +222,19 @@
 			all_limb_flags |= ext_organ.external_bodytypes
 		all_limb_flags |= limb.bodytype
 	bodytype = all_limb_flags
-	dna?.species.bodytype = all_limb_flags
+
+/// Makes sure that the owner's bodyshape flags match the flags of all of it's parts and organs
+/mob/living/carbon/proc/synchronize_bodyshapes()
+	var/all_limb_flags = NONE
+	for(var/obj/item/bodypart/limb as anything in bodyparts)
+		for(var/obj/item/organ/external/ext_organ as anything in limb.external_organs)
+			all_limb_flags |= ext_organ.external_bodyshapes
+		all_limb_flags |= limb.bodyshape
+
+	if(obscured_slots & HIDESNOUT)
+		all_limb_flags &= ~BODYSHAPE_SNOUTED
+
+	bodyshape = all_limb_flags
 
 /proc/skintone2hex(skin_tone)
 	. = 0

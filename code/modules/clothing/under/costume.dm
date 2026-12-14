@@ -17,6 +17,7 @@
 	icon_state = "darkholme"
 	inhand_icon_state = null
 	can_adjust = FALSE
+	clothing_flags = parent_type::clothing_flags | CARP_STYLE_FACTOR
 
 /obj/item/clothing/under/costume/owl
 	name = "owl uniform"
@@ -81,7 +82,7 @@
 	desc = "Includes shoes and plaid."
 	icon_state = "kilt"
 	inhand_icon_state = "kilt"
-	body_parts_covered = CHEST|GROIN|LEGS|FEET
+	body_parts_covered = CHEST|GROIN|LEGS|FEET|ARMS
 	female_sprite_flags = FEMALE_UNIFORM_TOP_ONLY
 	can_adjust = FALSE
 
@@ -100,6 +101,7 @@
 	body_parts_covered = CHEST|GROIN|ARMS
 	female_sprite_flags = NO_FEMALE_UNIFORM
 	supports_variations_flags = CLOTHING_DIGITIGRADE_VARIATION_NO_NEW_ICON
+	bodyshapes_with_variations = NONE
 	can_adjust = FALSE
 	resistance_flags = NONE
 
@@ -116,6 +118,7 @@
 	female_sprite_flags = FEMALE_UNIFORM_TOP_ONLY
 	supports_variations_flags = CLOTHING_DIGITIGRADE_VARIATION_NO_NEW_ICON
 	can_adjust = FALSE
+	clothing_flags = parent_type::clothing_flags | CARP_STYLE_FACTOR //weebs are gonna love this
 
 /obj/item/clothing/under/costume/maid/Initialize(mapload)
 	. = ..()
@@ -128,14 +131,16 @@
 	icon_state = "geisha"
 	body_parts_covered = CHEST|GROIN|ARMS
 	can_adjust = FALSE
+	clothing_flags = parent_type::clothing_flags | CARP_STYLE_FACTOR
 
 /obj/item/clothing/under/costume/yukata
 	name = "black yukata"
 	desc = "A comfortable black cotton yukata inspired by traditional designs, perfect for a non-formal setting."
 	icon_state = "yukata1"
-	body_parts_covered = CHEST|GROIN|ARMS
+	body_parts_covered = CHEST|GROIN|LEGS|ARMS
 	can_adjust = FALSE
 	supports_variations_flags = CLOTHING_DIGITIGRADE_VARIATION_NO_NEW_ICON
+	clothing_flags = parent_type::clothing_flags | CARP_STYLE_FACTOR
 
 /obj/item/clothing/under/costume/yukata/green
 	name = "green yukata"
@@ -152,9 +157,10 @@
 	desc = "A luxurious black silk kimono with traditional flair, ideal for elegant festive occasions."
 	icon_state = "kimono1"
 	inhand_icon_state = "yukata1"
-	body_parts_covered = CHEST|GROIN|ARMS
+	body_parts_covered = CHEST|GROIN|LEGS|ARMS
 	can_adjust = FALSE
 	supports_variations_flags = CLOTHING_DIGITIGRADE_VARIATION_NO_NEW_ICON
+	clothing_flags = parent_type::clothing_flags | CARP_STYLE_FACTOR
 
 /obj/item/clothing/under/costume/kimono/red
 	name = "red kimono"
@@ -259,7 +265,7 @@
 	female_sprite_flags = NO_FEMALE_UNIFORM
 	can_adjust = FALSE
 	resistance_flags = NONE
-	alternative_screams = list('sound/voice/screams/skeleton/scream_skeleton.ogg')
+	alternative_screams = list('sound/mobs/humanoids/skeleton/scream_skeleton.ogg')
 
 /obj/item/clothing/under/costume/mech_suit
 	name = "mech pilot's suit"
@@ -267,7 +273,7 @@
 	icon_state = "red_mech_suit"
 	inhand_icon_state = null
 	body_parts_covered = CHEST|GROIN|LEGS|FEET|ARMS|HANDS
-
+	cold_protection = CHEST|GROIN|LEGS|FEET|ARMS|HANDS
 	female_sprite_flags = NO_FEMALE_UNIFORM
 	alternate_worn_layer = GLOVES_LAYER //covers hands but gloves can go over it. This is how these things work in my head.
 	can_adjust = FALSE
@@ -307,20 +313,23 @@
 	worn_icon = 'icons/mob/clothing/under/shorts_pants_shirts.dmi'
 	species_exception = list(/datum/species/golem)
 	can_adjust = FALSE
+	clothing_flags = parent_type::clothing_flags | CARP_STYLE_FACTOR
 
 /obj/item/clothing/under/costume/buttondown/slacks
-	name = "buttondown shirt with slacks"
-	desc = "A fancy buttondown shirt with slacks."
-	icon_state = "buttondown_slacks"
+	name = "button-down shirt with slacks"
+	desc = "A fancy button-down shirt with slacks."
+	icon = 'icons/map_icons/clothing/under/costume.dmi'
+	SETUP_MAP_ICONS("buttondown_slacks", "/obj/item/clothing/under/costume/buttondown/slacks")
 	greyscale_config = /datum/greyscale_config/buttondown_slacks
 	greyscale_config_worn = /datum/greyscale_config/buttondown_slacks_worn
 	greyscale_colors = "#EEEEEE#EE8E2E#222227#D8D39C"
 	flags_1 = IS_PLAYER_COLORABLE_1
 
 /obj/item/clothing/under/costume/buttondown/shorts
-	name = "buttondown shirt with shorts"
-	desc = "A fancy buttondown shirt with shorts."
-	icon_state = "buttondown_shorts"
+	name = "button-down shirt with shorts"
+	desc = "A fancy button-down shirt with shorts."
+	icon = 'icons/map_icons/clothing/under/costume.dmi'
+	SETUP_MAP_ICONS("buttondown_shorts", "/obj/item/clothing/under/costume/buttondown/shorts")
 	greyscale_config = /datum/greyscale_config/buttondown_shorts
 	greyscale_config_worn = /datum/greyscale_config/buttondown_shorts_worn
 	greyscale_colors = "#EEEEEE#EE8E2E#222227#D8D39C"
@@ -341,7 +350,8 @@
 
 /obj/item/clothing/under/costume/football_suit
 	name = "football uniform"
-	icon_state = "football_suit"
+	icon = 'icons/map_icons/clothing/under/costume.dmi'
+	SETUP_MAP_ICONS("football_suit", "/obj/item/clothing/under/costume/football_suit")
 	can_adjust = FALSE
 	greyscale_config = /datum/greyscale_config/football_suit
 	greyscale_config_worn = /datum/greyscale_config/football_suit_worn
@@ -354,6 +364,7 @@
 	icon_state = "SwagOutfit"
 	inhand_icon_state = null
 	can_adjust = FALSE
+	clothing_flags = parent_type::clothing_flags | CARP_STYLE_FACTOR
 
 /obj/item/clothing/under/costume/referee
 	name = "referee uniform"
@@ -405,6 +416,7 @@
 	inhand_icon_state = null
 	female_sprite_flags = NO_FEMALE_UNIFORM
 	can_adjust = FALSE
+	clothing_flags = parent_type::clothing_flags | CARP_STYLE_FACTOR
 
 /obj/item/clothing/under/costume/susie
 	name = "Rude Jacket"
@@ -609,9 +621,8 @@ BUNNY SUITS
 /obj/item/clothing/under/costume/playbunny
 	name = "bunny suit"
 	desc = "The staple of any bunny themed waiters and the like. It has a little cottonball tail too."
-	icon = 'icons/obj/clothing/uniforms.dmi'
-	worn_icon = 'icons/mob/clothing/uniform.dmi'
-	icon_state = "playbunny"
+	icon = 'icons/map_icons/clothing/under/costume.dmi'
+	SETUP_MAP_ICONS("playbunny", "/obj/item/clothing/under/costume/playbunny")
 	greyscale_colors = "#39393f#39393f#ffffff#87502e"
 	greyscale_config = /datum/greyscale_config/bunnysuit
 	greyscale_config_worn = /datum/greyscale_config/bunnysuit_worn
@@ -640,6 +651,8 @@ BUNNY SUITS
 /obj/item/clothing/under/costume/playbunny/magician
 	name = "magician's bunny suit"
 	desc = "The staple of any bunny themed stage magician."
+	icon = 'icons/obj/clothing/uniforms.dmi'
+	worn_icon = 'icons/mob/clothing/uniform.dmi'
 	icon_state = "playbunny_wiz"
 	greyscale_config = null
 	greyscale_config_worn = null
@@ -661,16 +674,9 @@ BUNNY SUITS
 /obj/item/clothing/under/costume/playbunny/centcom
 	name = "centcom bunnysuit"
 	desc = "A modified Centcom version of a bunny outfit, using Lunarian technology to condense countless amounts of rabbits into a material that is extremely comfortable and light to wear."
+	icon = 'icons/obj/clothing/uniforms.dmi'
+	worn_icon = 'icons/mob/clothing/uniform.dmi'
 	icon_state = "playbunny_centcom"
-	greyscale_config = null
-	greyscale_config_worn = null
-	greyscale_colors = null
-
-/obj/item/clothing/suit/jacket/tailcoat/centcom/ntrep
-	name = "Centcom tailcoat"
-	desc = "An official coat usually worn by bunny themed executives. The inside is lined with comfortable yet tasteful bunny fluff. Now for Representatives"
-	icon_state = "tailcoat_centcom"
-	armor_type = /datum/armor/nanotrasen_representative_bathrobe
 	greyscale_config = null
 	greyscale_config_worn = null
 	greyscale_colors = null
@@ -678,6 +684,8 @@ BUNNY SUITS
 /obj/item/clothing/under/costume/playbunny/british
 	name = "british bunny suit"
 	desc = "The staple of any bunny themed monarchists. It has a little cottonball tail too."
+	icon = 'icons/obj/clothing/uniforms.dmi'
+	worn_icon = 'icons/mob/clothing/uniform.dmi'
 	icon_state = "playbunny_brit"
 	greyscale_config = null
 	greyscale_config_worn = null
@@ -686,6 +694,8 @@ BUNNY SUITS
 /obj/item/clothing/under/costume/playbunny/communist
 	name = "really red bunny suit"
 	desc = "The staple of any bunny themed communists. It has a little cottonball tail too."
+	icon = 'icons/obj/clothing/uniforms.dmi'
+	worn_icon = 'icons/mob/clothing/uniform.dmi'
 	icon_state = "playbunny_communist"
 	greyscale_config = null
 	greyscale_config_worn = null
@@ -694,6 +704,8 @@ BUNNY SUITS
 /obj/item/clothing/under/costume/playbunny/usa
 	name = "striped bunny suit"
 	desc = "A bunny outfit stitched together from several American flags. It has a little cottonball tail too."
+	icon = 'icons/obj/clothing/uniforms.dmi'
+	worn_icon = 'icons/mob/clothing/uniform.dmi'
 	icon_state = "playbunny_usa"
 	greyscale_config = null
 	greyscale_config_worn = null

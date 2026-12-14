@@ -11,13 +11,16 @@ import './styles/themes/light.scss';
 import { createRoot } from 'react-dom/client';
 import { setupGlobalEvents } from 'tgui/events';
 import { captureExternalLinks } from 'tgui/links';
+import { createStackAugmentor, reportUncaughtError } from 'tgui/stack';
 import { setupHotReloading } from 'tgui-dev-server/link/client';
 import { App } from './app';
 import { bus } from './events/listeners';
 import { setupPanelFocusHacks } from './panelFocus';
 import { wsSend } from './websocket/helpers';
 
-const root = createRoot(document.getElementById('react-root')!);
+const root = createRoot(document.getElementById('react-root')!, {
+  onUncaughtError: reportUncaughtError,
+});
 function render(component: React.ReactElement) {
   root.render(component);
 }
@@ -28,6 +31,7 @@ function setupApp() {
     document.addEventListener('DOMContentLoaded', setupApp);
     return;
   }
+  window.__augmentStack__ = createStackAugmentor();
 
   setupGlobalEvents({
     ignoreWindowFocus: true,
@@ -49,8 +53,7 @@ function setupApp() {
     left: 'output_browser',
   });
 
-  // Resize the panel to match the non-browser output
-  Byond.winget('output').then((output: { size: string }) => {
+  Byond.winget('output_browser').then((output: { size: string }) => {
     Byond.winset('browseroutput', {
       size: output.size,
     });

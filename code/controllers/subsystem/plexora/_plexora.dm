@@ -18,7 +18,6 @@
 SUBSYSTEM_DEF(plexora)
 	name = "Plexora"
 	wait = 30 SECONDS
-	init_order = INIT_ORDER_PLEXORA
 	init_stage = INITSTAGE_EARLY
 	priority = FIRE_PRIORITY_PLEXORA
 	runlevels = ALL
@@ -197,6 +196,16 @@ SUBSYSTEM_DEF(plexora)
 
 /datum/controller/subsystem/plexora/can_vv_get(var_name)
 	if(var_name == NAMEOF(src, default_headers) || var_name == NAMEOF(src, base_url))
+		return FALSE
+	return ..()
+
+/datum/controller/subsystem/plexora/vv_edit_var(var_name, var_value)
+	if(var_name == NAMEOF(src, default_headers) || var_name == NAMEOF(src, base_url))
+		return FALSE
+	return ..()
+
+/datum/controller/subsystem/plexora/CanProcCall(procname)
+	if(procname == "http_basicasync" || procname == "http_fireandforget")
 		return FALSE
 	return ..()
 

@@ -1,4 +1,5 @@
 /obj/item/clothing/head/hats
+	abstract_type = /obj/item/clothing/head/hats
 	icon = 'icons/obj/clothing/head/hats.dmi'
 	worn_icon = 'icons/mob/clothing/head/hats.dmi'
 
@@ -27,6 +28,8 @@
 	inhand_icon_state = null
 	custom_price = PAYCHECK_COMMAND * 1.5
 	worn_y_offset = 4
+	armor_type = /datum/armor/head_helmet
+	hair_mask = /datum/hair_mask/standard_hat_middle
 
 /obj/item/clothing/head/costume/spacepolice
 	name = "space police cap"
@@ -58,6 +61,7 @@
 	clothing_flags = THICKMATERIAL | BLOCK_GAS_SMOKE_EFFECT | SNUG_FIT | PLASMAMAN_HELMET_EXEMPT
 	armor_type = /datum/armor/bio_hood_plague
 	flags_inv = NONE
+	texture_type = /datum/bodypart_texture/mesh/black
 
 /datum/armor/bio_hood_plague
 	bio = 100
@@ -83,11 +87,16 @@
 /obj/item/clothing/head/flatcap
 	name = "flat cap"
 	desc = "A working man's cap."
-	icon_state = "beret_flat"
+	icon = 'icons/map_icons/clothing/head/_head.dmi'
+	SETUP_MAP_ICONS("beret_flat", "/obj/item/clothing/head/flatcap")
 	greyscale_config = /datum/greyscale_config/beret
 	greyscale_config_worn = /datum/greyscale_config/beret/worn
 	greyscale_colors = "#8F7654"
 	inhand_icon_state = null
+
+/obj/item/clothing/head/flatcap/recolor
+	desc = "You in the computers son? You work the computers?"
+	flags_1 = IS_PLAYER_COLORABLE_1 | NO_NEW_GAGS_PREVIEW_1
 
 /obj/item/clothing/head/cowboy
 	name = "bounty hunting hat"
@@ -172,23 +181,24 @@
 	desc = "On the first day of christmas my employer gave to me!"
 	icon_state = "santahatnorm"
 	inhand_icon_state = "that"
-
+	cold_protection = HEAD
 	min_cold_protection_temperature = FIRE_HELM_MIN_TEMP_PROTECT
 	dog_fashion = /datum/dog_fashion/head/santa
 
 /obj/item/clothing/head/costume/jester
 	name = "jester hat"
 	desc = "A hat with bells, to add some merriness to the suit."
-	icon_state = "jester_hat"
+	icon = 'icons/map_icons/clothing/head/_head.dmi'
+	SETUP_MAP_ICONS("jester_hat", "/obj/item/clothing/head/costume/jester")
 	greyscale_config = /datum/greyscale_config/jester_hat
 	greyscale_config_worn = /datum/greyscale_config/jester_hat_worn
 	greyscale_colors = "#51E33F#FF1F1F#FFC130"
-	flags_1 = IS_PLAYER_COLORABLE_1
 
 /obj/item/clothing/head/costume/rice_hat
 	name = "rice hat"
 	desc = "Welcome to the rice fields, motherfucker."
 	icon_state = "rice_hat"
+	clothing_flags = parent_type::clothing_flags | CARP_STYLE_FACTOR
 
 /obj/item/clothing/head/costume/lizard
 	name = "lizardskin cloche hat"
@@ -280,7 +290,7 @@
 	icon_state = "ushankadown"
 	inhand_icon_state = null
 	flags_inv = HIDEEARS|HIDEHAIR
-
+	cold_protection = HEAD
 	min_cold_protection_temperature = FIRE_HELM_MIN_TEMP_PROTECT
 	dog_fashion = /datum/dog_fashion/head/ushanka
 	var/earflaps = TRUE
@@ -299,6 +309,9 @@
 		inhand_icon_state = downsprite
 		to_chat(user, span_notice("You lower the ear flaps on the ushanka."))
 	earflaps = !earflaps
+
+/obj/item/clothing/head/costume/nightcap
+	abstract_type = /obj/item/clothing/head/costume/nightcap
 
 /obj/item/clothing/head/costume/nightcap/blue
 	name = "blue nightcap"
@@ -319,7 +332,8 @@
 /obj/item/clothing/head/costume/jester2
 	name = "alternate jester hat"
 	desc = "It's more a hood really."
-	icon_state = "jester2"
+	icon = 'icons/map_icons/clothing/head/_head.dmi'
+	SETUP_MAP_ICONS("jester2", "/obj/item/clothing/head/costume/jester2")
 	greyscale_config = /datum/greyscale_config/jester2
 	greyscale_config_worn = /datum/greyscale_config/jester2_worn
 	greyscale_colors = "#FDEA1B#FF0000"

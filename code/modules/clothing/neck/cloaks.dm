@@ -1,7 +1,9 @@
 /obj/item/clothing/neck/polycloak
 	name = "Polycloak"
 	desc = "A cloak made for civilian use, capable of being colored."
-	icon_state = "cloak"
+	icon = 'icons/map_icons/clothing/neck.dmi'
+	SETUP_MAP_ICONS("cloak", "/obj/item/clothing/neck/polycloak")
+	body_parts_covered = NECK|CHEST|GROIN|ARMS
 	worn_icon_state = "Wcloak"
 	greyscale_config = /datum/greyscale_config/polycloak
 	greyscale_config_worn = /datum/greyscale_config/polycloak_worn
@@ -11,7 +13,9 @@
 /obj/item/clothing/neck/boatcloak
 	name = "Boat Cloak"
 	desc = "A waterproof cloak meant to be worn on seabound vessels to protect clothing from the seawater."
-	icon_state = "boatcloak"
+	icon = 'icons/map_icons/clothing/neck.dmi'
+	SETUP_MAP_ICONS("boatcloak", "/obj/item/clothing/neck/boatcloak")
+	body_parts_covered = NECK|CHEST|ARMS
 	worn_icon_state = "wboatcloak"
 	greyscale_config = /datum/greyscale_config/boatcloak
 	greyscale_config_worn = /datum/greyscale_config/boatcloak_worn
@@ -24,6 +28,7 @@
 	icon = 'icons/obj/clothing/necks.dmi'
 	worn_icon = 'icons/mob/clothing/neck.dmi'
 	icon_state = "knight_cloak"
+	body_parts_covered = NECK|CHEST|ARMS
 	worn_icon_state = "knight_cloak"
 
 /obj/item/clothing/neck/hornetcloak
@@ -32,6 +37,7 @@
 	icon = 'icons/obj/clothing/necks.dmi'
 	worn_icon = 'icons/mob/clothing/neck.dmi'
 	icon_state = "hornet_cloak"
+	body_parts_covered = NECK|CHEST|GROIN|ARMS
 	worn_icon_state = "hornet_cloak"
 
 /obj/item/clothing/neck/beecloak
@@ -64,6 +70,7 @@
 	icon = 'icons/obj/clothing/necks.dmi'
 	worn_icon = 'icons/obj/clothing/necks.dmi'
 	icon_state = "trans"
+	body_parts_covered = NECK|CHEST|ARMS
 	worn_icon_state = "trans"
 	resistance_flags = FIRE_PROOF
 
@@ -73,6 +80,7 @@
 	icon = 'icons/obj/clothing/necks.dmi'
 	worn_icon = 'icons/obj/clothing/necks.dmi'
 	icon_state = "pan"
+	body_parts_covered = NECK|CHEST|ARMS
 	worn_icon_state = "pan"
 	resistance_flags = FIRE_PROOF
 
@@ -82,6 +90,7 @@
 	icon = 'icons/obj/clothing/necks.dmi'
 	worn_icon = 'icons/obj/clothing/necks.dmi'
 	icon_state = "les"
+	body_parts_covered = NECK|CHEST|ARMS
 	worn_icon_state = "les"
 	resistance_flags = FIRE_PROOF
 
@@ -91,6 +100,7 @@
 	icon = 'icons/obj/clothing/necks.dmi'
 	worn_icon = 'icons/obj/clothing/necks.dmi'
 	icon_state = "intersex"
+	body_parts_covered = NECK|CHEST|ARMS
 	worn_icon_state = "intersex"
 	resistance_flags = FIRE_PROOF
 
@@ -100,6 +110,7 @@
 	icon = 'icons/obj/clothing/necks.dmi'
 	worn_icon = 'icons/obj/clothing/necks.dmi'
 	icon_state = "gay"
+	body_parts_covered = NECK|CHEST|ARMS
 	worn_icon_state = "gay"
 	resistance_flags = FIRE_PROOF
 
@@ -109,6 +120,7 @@
 	icon = 'icons/obj/clothing/necks.dmi'
 	worn_icon = 'icons/obj/clothing/necks.dmi'
 	icon_state = "enby"
+	body_parts_covered = NECK|CHEST|ARMS
 	worn_icon_state = "enby"
 	resistance_flags = FIRE_PROOF
 
@@ -118,6 +130,7 @@
 	icon = 'icons/obj/clothing/necks.dmi'
 	worn_icon = 'icons/obj/clothing/necks.dmi'
 	icon_state = "bi"
+	body_parts_covered = NECK|CHEST|ARMS
 	worn_icon_state = "bi"
 	resistance_flags = FIRE_PROOF
 
@@ -127,6 +140,7 @@
 	icon = 'icons/obj/clothing/necks.dmi'
 	worn_icon = 'icons/obj/clothing/necks.dmi'
 	icon_state = "aro"
+	body_parts_covered = NECK|CHEST|ARMS
 	worn_icon_state = "aro"
 	resistance_flags = FIRE_PROOF
 
@@ -136,13 +150,16 @@
 	icon = 'icons/obj/clothing/necks.dmi'
 	worn_icon = 'icons/obj/clothing/necks.dmi'
 	icon_state = "ace"
+	body_parts_covered = NECK|CHEST|ARMS
 	worn_icon_state = "ace"
 	resistance_flags = FIRE_PROOF
 
 /obj/item/clothing/neck/admincloak
 	name = "admin cloak"
 	desc = "Weh!"
-	icon_state = "admincloak"
+	icon = 'icons/map_icons/clothing/neck.dmi'
+	SETUP_MAP_ICONS("admincloak", "/obj/item/clothing/neck/admincloak")
+	body_parts_covered = NECK|CHEST|ARMS
 	worn_icon_state = "wadmincloak"
 	greyscale_config = /datum/greyscale_config/admincloak
 	greyscale_config_worn = /datum/greyscale_config/admincloak_worn
@@ -155,6 +172,7 @@
 	icon = 'icons/obj/clothing/necks/mentor_cloaks.dmi'
 	worn_icon = 'icons/mob/clothing/necks/mentor_cloaks.dmi'
 	icon_state = "green_cloak"
+	body_parts_covered = NECK|CHEST|ARMS
 	worn_icon_state = "green_cloak"
 	var/current_cloak = "green"
 	var/current_cloak_overlay = "lizar"
@@ -253,12 +271,11 @@
 /obj/item/clothing/neck/linjacket
 	name = "ornate coat"
 	desc = "You'll hold this weight."
-	icon = 'icons/obj/clothing/necks.dmi'
-	worn_icon = 'icons/mob/clothing/neck.dmi'
-	icon_state = "linjacket"
-	worn_icon_state = "linjacket"
+	icon = 'icons/map_icons/clothing/neck.dmi'
+	SETUP_MAP_ICONS("linjacket", "/obj/item/clothing/neck/linjacket")
+	body_parts_covered = NECK|CHEST|GROIN|ARMS
 	greyscale_config = /datum/greyscale_config/linjacket
-	greyscale_config_worn = /datum/greyscale_config/linjacket_worn
+	greyscale_config_worn = /datum/greyscale_config/linjacket/worn
 	greyscale_colors = "#283c55#c4c36d"
 	flags_1 = IS_PLAYER_COLORABLE_1
 
@@ -277,6 +294,7 @@
 	icon = 'icons/obj/clothing/necks.dmi'
 	worn_icon = 'icons/mob/clothing/neck.dmi'
 	icon_state = "straw_coat"
+	body_parts_covered = NECK|CHEST|GROIN|ARMS
 	worn_icon_state = "straw_coat"
 
 /obj/item/clothing/neck/cloak/arbiter
